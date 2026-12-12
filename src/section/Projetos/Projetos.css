@@ -1,7 +1,9 @@
 .projetos {
+    height: 100vh;
     position: relative;
-    padding: 96px 24px;
     background: #0c0a13;
+    display: flex;
+    align-items: center;
 }
 
 .projetos__content {

@@ -33,12 +33,10 @@
 
 .header__logo {
   flex-shrink: 0;
-
   color: #f5f5f8;
-
   font-size: clamp(1rem, 1.4vw, 1.25rem);
-
   font-weight: 300;
+  text-decoration: none;
 }
 
 
@@ -98,14 +96,17 @@
 
 .header__link--0 {
   left: 56%;
+  text-decoration: none;
 }
 
 .header__link--1 {
   left: 70%;
+  text-decoration: none;
 }
 
 .header__link--2 {
   left: 84%;
+  text-decoration: none;
 }
 
 

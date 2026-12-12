@@ -1,17 +1,17 @@
 import './Sobre.css'
 
 const softSkills = [
-  'Comunicação com clientes',
-  'Trabalho em equipe',
-  'Resolução de problemas',
-  'Visão analítica',
-  'Proatividade',
-  'Adaptabilidade',
+  { label: 'Comunicação', image: "public/cuminicacao.png" },
+  { label: 'Trabalho em equipe', image: "public/trabalhomeE.png" },
+  { label: 'Criatividade', image: "public/criatividade.png" },
+  { label: 'Visão analítica', image: "public/VisaoAnalitica.png" },
+  { label: 'Resolução de problemas', image: "public/Rdeproblemas.png" },
+  { label: 'Adaptabilidade', image: "public/lideranca.png" },
 ]
 
 function Sobre() {
   return (
-    <section className="sobre">
+    <section id="sobre" className="sobre">
       <div className="sobre__content">
         <h1 className="sobre__title">Pessoa, processo e propósito</h1>
 
@@ -47,9 +47,16 @@ function Sobre() {
 
         <div className="sobre__SoftSkills">
           <p>Soft Skills</p>
-          <ul>
+          <ul className="sobre__SoftSkills-list">
             {softSkills.map((skill) => (
-              <li key={skill}>{skill}</li>
+              <li key={skill.label} className="sobre__SoftSkills-item">
+                <img
+                  src={skill.image}
+                  alt=""
+                  className="sobre__SoftSkills-img"
+                />
+                <span>{skill.label}</span>
+              </li>
             ))}
           </ul>
         </div>

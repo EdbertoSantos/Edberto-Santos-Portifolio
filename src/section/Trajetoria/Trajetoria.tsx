@@ -1,6 +1,11 @@
+import { useState } from 'react'
 import ExperienciaCard from '../../components/ExperienciaCard/ExperienciaCard'
 import type { Experiencia } from '../../components/ExperienciaCard/ExperienciaCard'
+import CertificationModal from '../../components/DescripitionModal/DescripitionModal'
+import type { Certification } from '../../components/DescripitionModal/DescripitionModal'
 import './Trajetoria.css'
+
+const base = import.meta.env.BASE_URL // já inclui /Edberto-Santos-Portifolio/
 
 const experiencias: Experiencia[] = [
     {
@@ -8,7 +13,7 @@ const experiencias: Experiencia[] = [
         periodo: 'SET 2026 — ATUALMENTE',
         modalidade: 'Híbrido',
         cargo: 'Pesquisador em Iniciação Científica',
-        empresa: 'Universidade Federal Rural de Pernambuco (UFRPE) LABORATÓRIO DE PESQUISA Performace Evaluation and Data Analysis Lab (PEDAL)',
+        empresa: 'Universidade Federal Rural de Pernambuco (UFRPE) LABORATÓRIO DE PESQUISA Performance Evaluation and Data Analysis Lab (PEDAL)',
         bullets: [
             'Desenvolvo modelos de visão computacional em Python para detecção automática de ocorrências de segurança pública a partir de imagens capturadas por drones.',
             'Integro técnicas de inteligência artificial em ambientes de computação de borda (edge computing), no contexto do projeto de IoT e Computação em Nuvem para Monitoramento de Segurança.',
@@ -41,54 +46,64 @@ const experiencias: Experiencia[] = [
     },
 ]
 
-const formacoes = [
+const formacoes: Certification[] = [
     {
         id: 1,
         curso: 'Licenciatura em Computação',
         instituicao: 'UFRPE — Recife · 2025 — em andamento (previsão de conclusão em 2029)',
+        imagem: `${base}img_certificacao|formacao/-01458819.pdf`,
+        descricao: 'Graduação voltada à formação de professores de computação, unindo fundamentos da área e práticas pedagógicas.',
     },
     {
         id: 2,
         curso: 'Análise e Desenvolvimento de Sistemas',
         instituicao: 'UNINASSAU — Recife · 2021 — 2023',
+        imagem: "public/img_certificacao|formacao/uninassau.png",
+        descricao: 'Curso superior de tecnologia focado em análise, projeto e desenvolvimento de sistemas.',
     },
 ]
 
-const certificacoes = [
+const certificacoes: Certification[] = [
     {
         id: 1,
         curso: 'AWS Cloud Practitioner',
         instituicao: 'Start+ Rede Cidadã · Mar-Jul 2026',
+        imagem: `${base}img_certificacao|formacao/aws.png`,
+        descricao: 'Fundamentos de computação em nuvem na AWS: serviços principais, segurança, modelo de responsabilidade compartilhada e precificação.',
     },
     {
         id: 2,
         curso: 'Red Hat Application Development I: Programming in Java EE',
         instituicao: 'Red Hat · Nov 2025 - Fev 2026',
+        imagem: `${base}img_certificacao|formacao/RHacademy.png`,
+        descricao: 'Desenvolvimento de aplicações corporativas com Java EE.',
     },
     {
         id: 3,
         curso: 'Engenharia de Qualidade de Software [FAST 2025]',
         instituicao: 'CESAR School · Set-Dez 2025',
+        imagem: `${base}img_certificacao|formacao/QScesar.jpeg`,
+        descricao: 'Práticas de engenharia de qualidade de software, testes e garantia de qualidade.',
     },
     {
         id: 4,
-        curso: 'Trilha de Desenvolvimento Java',
-        instituicao: 'Capgemini · Em andamento',
+        curso: 'Cibersegurança',
+        instituicao: 'Start+ Rede Cidadã · Set-Dez 2024',
+        imagem: `${base}certificados/ciberseguranca.webp`,
+        descricao: 'Fundamentos de segurança da informação e boas práticas de proteção de sistemas e dados.',
     },
     {
         id: 5,
-        curso: 'Cibersegurança',
-        instituicao: 'Start+ Rede Cidadã · Set-Dez 2024',
+        curso: 'Inteligência Artificial',
+        instituicao: 'Start+ Rede Cidadã · Mai-Set 2024',
+        imagem: `${base}certificados/inteligencia-artificial.webp`,
+        descricao: 'Introdução a inteligência artificial e aprendizado de máquina.',
     },
     {
         id: 6,
-        curso: 'Inteligência Artificial',
-        instituicao: 'Start+ Rede Cidadã · Mai-Set 2024',
-    },
-    {
-        id: 7,
         curso: 'Trailmix Salesforce (Qualifica Recife)',
         instituicao: 'Salesforce Trailhead · Em andamento',
+        descricao: 'Trilha de estudos na plataforma Salesforce, em andamento.',
     },
 ]
 
@@ -109,9 +124,26 @@ const hardSkills = [
     'VBA',
     'Visão Computacional',
 ]
+
 function Trajetoria() {
+    // um único estado atende formações e certificações (só um modal abre por vez)
+    const [selectedItem, setSelectedItem] = useState<Certification | null>(null)
+
+    const renderItem = (item: Certification) => (
+        <button
+            key={item.id}
+            type="button"
+            className="trajetoria__bloco-item trajetoria__bloco-item--botao"
+            onClick={() => setSelectedItem(item)}
+            aria-haspopup="dialog"
+        >
+            <span className="trajetoria__bloco-item-titulo">{item.curso}</span>
+            <span className="trajetoria__bloco-item-sub">{item.instituicao}</span>
+        </button>
+    )
+
     return (
-        <section className="trajetoria">
+        <section id="trajetoria" className="trajetoria">
             <div className="trajetoria__content">
                 <h1 className="trajetoria__title">Trajetória profissional </h1>
 
@@ -136,12 +168,7 @@ function Trajetoria() {
                             </svg>
                             Formação
                         </h4>
-                        {formacoes.map((item) => (
-                            <div key={item.id} className="trajetoria__bloco-item">
-                                <p className="trajetoria__bloco-item-titulo">{item.curso}</p>
-                                <p className="trajetoria__bloco-item-sub">{item.instituicao}</p>
-                            </div>
-                        ))}
+                        {formacoes.map(renderItem)}
                     </div>
 
                     <div className="trajetoria__bloco">
@@ -152,12 +179,7 @@ function Trajetoria() {
                             </svg>
                             Certificações
                         </h4>
-                        {certificacoes.map((item) => (
-                            <div key={item.id} className="trajetoria__bloco-item">
-                                <p className="trajetoria__bloco-item-titulo">{item.curso}</p>
-                                <p className="trajetoria__bloco-item-sub">{item.instituicao}</p>
-                            </div>
-                        ))}
+                        {certificacoes.map(renderItem)}
                     </div>
                 </div>
 
@@ -176,14 +198,28 @@ function Trajetoria() {
 
                 {/* TODO: Add arquive to download */}
                 <div className="trajetoria__acoes">
-                    <a className="trajetoria__botao trajetoria__botao--primario" href="/curriculo.pdf" download>
+                    <a
+                        className="trajetoria__botao trajetoria__botao--primario"
+                        href={`${base}curriculo.pdf`}
+                        download
+                    >
                         Baixar currículo em Pdf
                     </a>
-                    <a className="trajetoria__botao trajetoria__botao--secundario" href="/curriculo.docx" target="_blank" rel="noreferrer">
+                    <a
+                        className="trajetoria__botao trajetoria__botao--secundario"
+                        href={`${base}curriculo.docx`}
+                        target="_blank"
+                        rel="noreferrer"
+                    >
                         Ver currículo em Docx
                     </a>
                 </div>
             </div>
+
+            <CertificationModal
+                certification={selectedItem}
+                onClose={() => setSelectedItem(null)}
+            />
         </section>
     )
 }

@@ -106,7 +106,7 @@ function Projetos() {
       : projetos.filter((projeto) => projeto.tag === filtroAtivo)
 
   return (
-    <section className="projetos">
+    <section id="projetos" className="projetos">
       <div className="projetos__content">
         <h1 className="projetos__title">
           Trabalhos <span className="projetos__title-destaque">selecionados</span>

@@ -1,7 +1,8 @@
 .trajetoria {
     position: relative;
-    padding: 96px 24px;
+    padding: 10vh 24px;
     background: #0c0a13;
+    width: 100vw;
 }
 
 .trajetoria__content {
@@ -92,6 +93,78 @@
     margin: 0;
 }
 
+/* =========================
+   CERTIFICAÇÕES CLICÁVEIS
+   (botão que abre o CertificationModal)
+========================= */
+
+.trajetoria__bloco-item--botao {
+    /* reset do <button> */
+    appearance: none;
+    display: block;
+    width: 100%;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    background: transparent;
+    -webkit-tap-highlight-color: transparent;
+
+    /* contorno invisível + mantém a barra lateral do item */
+    border: 1px solid transparent;
+    border-left: 3px solid var(--cor-destaque, #8a5cf670);
+    border-radius: 0 10px 10px 0;
+    padding: 8px 12px 8px 10px;
+
+    transition:
+        border-color 0.25s ease,
+        background-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+/* <span> dentro do <button> se comporta como os <p> dos outros itens */
+.trajetoria__bloco-item--botao>span {
+    display: block;
+}
+
+.trajetoria__bloco-item--botao:hover,
+.trajetoria__bloco-item--botao:focus-visible {
+    border-color: rgba(172, 121, 255, 0.45);
+    border-left-color: #ac79ff;
+    background-color: rgba(172, 121, 255, 0.08);
+    transform: translateX(4px);
+    outline: none;
+}
+
+.trajetoria__bloco-item--botao:active {
+    transform: translateX(2px);
+}
+
+.trajetoria__bloco-item-cta {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #ac79ff;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.trajetoria__bloco-item--botao:hover .trajetoria__bloco-item-cta,
+.trajetoria__bloco-item--botao:focus-visible .trajetoria__bloco-item-cta {
+    opacity: 1;
+}
+
+/* Em telas de toque não existe hover: deixa o texto sempre visível */
+@media (hover: none) {
+    .trajetoria__bloco-item-cta {
+        opacity: 1;
+    }
+}
+
+/* =========================
+   HARD SKILLS
+========================= */
+
 .trajetoria__skills {
     padding: 24px;
     border-radius: 16px;
@@ -114,6 +187,10 @@
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.08);
 }
+
+/* =========================
+   BOTÕES DE AÇÃO
+========================= */
 
 .trajetoria__acoes {
     display: flex;
@@ -150,6 +227,10 @@
 .trajetoria__botao--secundario:hover {
     background: rgba(255, 255, 255, 0.08);
 }
+
+/* =========================
+   RESPONSIVO
+========================= */
 
 @media (max-width: 768px) {
     .trajetoria__linha {
