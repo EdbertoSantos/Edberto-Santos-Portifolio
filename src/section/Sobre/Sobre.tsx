@@ -1,12 +1,12 @@
 import './Sobre.css'
 
 const softSkills = [
-  { label: 'Comunicação', image: "public/cuminicacao.png" },
-  { label: 'Trabalho em equipe', image: "public/trabalhomeE.png" },
-  { label: 'Criatividade', image: "public/criatividade.png" },
-  { label: 'Visão analítica', image: "public/VisaoAnalitica.png" },
-  { label: 'Resolução de problemas', image: "public/Rdeproblemas.png" },
-  { label: 'Adaptabilidade', image: "public/lideranca.png" },
+  { label: 'Comunicação', image: "/cuminicacao.png" },
+  { label: 'Trabalho em equipe', image: "/trabalhomeE.png" },
+  { label: 'Criatividade', image: "/criatividade.png" },
+  { label: 'Visão analítica', image: "/VisaoAnalitica.png" },
+  { label: 'Resolução de problemas', image: "/Rdeproblemas.png" },
+  { label: 'Adaptabilidade', image: "/lideranca.png" },
 ]
 
 function Sobre() {

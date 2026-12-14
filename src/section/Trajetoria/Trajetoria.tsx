@@ -58,7 +58,7 @@ const formacoes: Certification[] = [
         id: 2,
         curso: 'Análise e Desenvolvimento de Sistemas',
         instituicao: 'UNINASSAU — Recife · 2021 — 2023',
-        imagem: "public/img_certificacao|formacao/uninassau.png",
+        imagem: `${base}/img_certificacao|formacao/uninassau.png`,
         descricao: 'Curso superior de tecnologia focado em análise, projeto e desenvolvimento de sistemas.',
     },
 ]
