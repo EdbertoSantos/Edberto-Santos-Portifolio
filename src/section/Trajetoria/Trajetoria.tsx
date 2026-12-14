@@ -3,6 +3,7 @@ import ExperienciaCard from '../../components/ExperienciaCard/ExperienciaCard'
 import type { Experiencia } from '../../components/ExperienciaCard/ExperienciaCard'
 import CertificationModal from '../../components/DescripitionModal/DescripitionModal'
 import type { Certification } from '../../components/DescripitionModal/DescripitionModal'
+import CurriculoModal from '../../components/curriculoModal/curriculoModal'
 import './Trajetoria.css'
 
 const base = import.meta.env.BASE_URL // já inclui /Edberto-Santos-Portifolio/
@@ -58,7 +59,7 @@ const formacoes: Certification[] = [
         id: 2,
         curso: 'Análise e Desenvolvimento de Sistemas',
         instituicao: 'UNINASSAU — Recife · 2021 — 2023',
-        imagem: `${base}/img_certificacao|formacao/uninassau.png`,
+        imagem: `${base}img_certificacao|formacao/uninassau.png`,
         descricao: 'Curso superior de tecnologia focado em análise, projeto e desenvolvimento de sistemas.',
     },
 ]
@@ -128,6 +129,7 @@ const hardSkills = [
 function Trajetoria() {
     // um único estado atende formações e certificações (só um modal abre por vez)
     const [selectedItem, setSelectedItem] = useState<Certification | null>(null)
+    const [curriculoAberto, setCurriculoAberto] = useState(false)
 
     const renderItem = (item: Certification) => (
         <button
@@ -198,27 +200,25 @@ function Trajetoria() {
 
                 {/* TODO: Add arquive to download */}
                 <div className="trajetoria__acoes">
-                    <a
+                    <button
+                        type="button"
                         className="trajetoria__botao trajetoria__botao--primario"
-                        href={`${base}curriculo.pdf`}
-                        download
+                        onClick={() => setCurriculoAberto(true)}
+                        aria-haspopup="dialog"
                     >
-                        Baixar currículo em Pdf
-                    </a>
-                    <a
-                        className="trajetoria__botao trajetoria__botao--secundario"
-                        href={`${base}curriculo.docx`}
-                        target="_blank"
-                        rel="noreferrer"
-                    >
-                        Ver currículo em Docx
-                    </a>
+                        Baixar currículo
+                    </button>
                 </div>
             </div>
 
             <CertificationModal
                 certification={selectedItem}
                 onClose={() => setSelectedItem(null)}
+            />
+
+            <CurriculoModal
+                aberto={curriculoAberto}
+                onFechar={() => setCurriculoAberto(false)}
             />
         </section>
     )

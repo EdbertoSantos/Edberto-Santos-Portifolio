@@ -64,7 +64,7 @@ function Sobre() {
           </ul>
         </div>
 
-        <div className="sobre__recomendation">
+        {/* <div className="sobre__recomendation">
           <p>Recomendações</p>
           <ul>
             <li>
@@ -89,7 +89,7 @@ function Sobre() {
               </div>
             </li>
           </ul>
-        </div>
+        </div> */}
       </div>
     </section>
   )
