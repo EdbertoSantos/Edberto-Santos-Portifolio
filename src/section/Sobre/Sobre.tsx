@@ -1,13 +1,16 @@
 import './Sobre.css'
 
+const base = import.meta.env.BASE_URL 
+
 const softSkills = [
-  { label: 'Comunicação', image: "/cuminicacao.png" },
-  { label: 'Trabalho em equipe', image: "/trabalhomeE.png" },
-  { label: 'Criatividade', image: "/criatividade.png" },
-  { label: 'Visão analítica', image: "/VisaoAnalitica.png" },
-  { label: 'Resolução de problemas', image: "/Rdeproblemas.png" },
-  { label: 'Adaptabilidade', image: "/lideranca.png" },
+  { label: 'Adaptabilidade', image: `${base}/lideranca.png` },
+  { label: 'Comunicação', image: `${base}/cuminicacao.png` },
+  { label: 'Trabalho em equipe', image: `${base}/trabalhomeE.png` },
+  { label: 'Criatividade', image: `${base}/criatividade.png` },
+  { label: 'Visão analítica', image: `${base}/VisaoAnalitica.png` },
+  { label: 'Resolução de problemas', image: `${base}/Rdeproblemas.png` },
 ]
+
 
 function Sobre() {
   return (
