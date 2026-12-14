@@ -48,8 +48,8 @@ function DescripitionModal({ certification, onClose }: DescripitionModalProps) {
     return (
         <dialog
             ref={dialogRef}
-            className="certification-modal"
-            aria-labelledby="certification-modal-title"
+            className="descripition-modal"
+            aria-labelledby="descripition-modal-title"
             onClose={onClose} // dispara com Esc e com dialog.close()
             onClick={(event) => {
                 // clique no backdrop (fora do conteúdo) fecha o modal
@@ -57,10 +57,10 @@ function DescripitionModal({ certification, onClose }: DescripitionModalProps) {
             }}
         >
             {certification && (
-                <div className="certification-modal__content">
+                <div className="descripition-modal__content">
                     <button
                         type="button"
-                        className="certification-modal__close"
+                        className="descripition-modal__close"
                         onClick={onClose}
                         aria-label="Fechar"
                     >
@@ -71,28 +71,28 @@ function DescripitionModal({ certification, onClose }: DescripitionModalProps) {
                         <img
                             src={certification.imagem}
                             alt={`Certificado de ${certification.curso}`}
-                            className="certification-modal__img"
+                            className="descripition-modal__img"
                         />
                     )}
 
-                    <h3 id="certification-modal-title" className="certification-modal__title">
+                    <h3 id="descripition-modal-title" className="descripition-modal__title">
                         {certification.curso}
                     </h3>
 
-                    <p className="certification-modal__subtitle">{certification.instituicao}</p>
+                    <p className="descripition-modal__subtitle">{certification.instituicao}</p>
 
                     {certification.descricao && (
-                        <p className="certification-modal__text">{certification.descricao}</p>
+                        <p className="descripition-modal__text">{certification.descricao}</p>
                     )}
 
                     {certification.cargaHoraria && (
-                        <p className="certification-modal__info">
+                        <p className="descripition-modal__info">
                             <strong>Carga horária:</strong> {certification.cargaHoraria}
                         </p>
                     )}
 
                     {certification.habilidades && certification.habilidades.length > 0 && (
-                        <div className="certification-modal__tags">
+                        <div className="descripition-modal__tags">
                             {certification.habilidades.map((habilidade) => (
                                 <span key={habilidade} className="trajetoria__skill-pill">
                                     {habilidade}
