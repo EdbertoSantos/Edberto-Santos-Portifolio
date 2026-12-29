@@ -73,8 +73,9 @@
 /* ---------- Conteúdo ---------- */
 
 .descripition-modal__img {
+    display: block;
     width: 100%;
-    max-height: 50vh;
+    height: clamp(100vh);
     object-fit: contain;
     border: 1px solid #232330;
     border-radius: 0.75rem;

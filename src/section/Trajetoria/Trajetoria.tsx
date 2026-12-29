@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import ExperienciaCard from '../../components/ExperienciaCard/ExperienciaCard'
+import { useEffect, useRef, useState } from 'react'
 import type { Experiencia } from '../../components/ExperienciaCard/ExperienciaCard'
 import CertificationModal from '../../components/DescripitionModal/DescripitionModal'
 import type { Certification } from '../../components/DescripitionModal/DescripitionModal'
@@ -126,10 +125,23 @@ const hardSkills = [
     'Visão Computacional',
 ]
 
+// ordem da esquerda para a direita: mais antigo → mais novo
+const linhaDoTempo = [...experiencias].reverse()
+
 function Trajetoria() {
     // um único estado atende formações e certificações (só um modal abre por vez)
     const [selectedItem, setSelectedItem] = useState<Certification | null>(null)
     const [curriculoAberto, setCurriculoAberto] = useState(false)
+    // começa com o mais recente destacado
+    const [experienciaAtiva, setExperienciaAtiva] = useState(experiencias[0].id)
+
+    const carrosselRef = useRef<HTMLDivElement>(null)
+
+    // começa rolado até o fim, para o mais novo aparecer em destaque
+    useEffect(() => {
+        const el = carrosselRef.current
+        if (el) el.scrollLeft = el.scrollWidth
+    }, [])
 
     const renderItem = (item: Certification) => (
         <button
@@ -150,15 +162,37 @@ function Trajetoria() {
                 <h1 className="trajetoria__title">Trajetória profissional </h1>
 
                 <div className="trajetoria__timeline">
-                    <span className="trajetoria__linha" />
+                    <div className="trajetoria__carrossel" ref={carrosselRef}>
+                        {linhaDoTempo.map((experiencia) => {
+                            const ativa = experiencia.id === experienciaAtiva
 
-                    {experiencias.map((experiencia, indice) => (
-                        <ExperienciaCard
-                            key={experiencia.id}
-                            experiencia={experiencia}
-                            lado={indice % 2 === 0 ? 'esquerda' : 'direita'}
-                        />
-                    ))}
+                            return (
+                                <article
+                                    key={experiencia.id}
+                                    className={`trajetoria__item ${ativa ? 'trajetoria__item--ativo' : ''}`}
+                                    onClick={() => setExperienciaAtiva(experiencia.id)}
+                                    onFocus={() => setExperienciaAtiva(experiencia.id)}
+                                    tabIndex={0}
+                                >
+                                    <div className="trajetoria__item-topo">
+                                        <span className="trajetoria__ponto" />
+                                    </div>
+
+                                    <div className="trajetoria__card">
+                                        <span className="trajetoria__periodo">{experiencia.periodo}</span>
+                                        <span className="trajetoria__modalidade">{experiencia.modalidade}</span>
+                                        <h3 className="trajetoria__cargo">{experiencia.cargo}</h3>
+                                        <p className="trajetoria__empresa">{experiencia.empresa}</p>
+                                        <ul className="trajetoria__bullets">
+                                            {experiencia.bullets.map((bullet) => (
+                                                <li key={bullet}>{bullet}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </article>
+                            )
+                        })}
+                    </div>
                 </div>
 
                 <div className="trajetoria__grid-info">

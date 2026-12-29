@@ -6,15 +6,15 @@
 }
 
 .trajetoria__content {
-    max-width: 1000px;
+    max-width: 1200px;
     margin: 0 auto;
 }
 
 .trajetoria__title {
-    font-size: clamp(32px, 5vw, 48px);
+    font-size: clamp(36px, 5vw, 60px);
     font-weight: 700;
     text-align: center;
-    margin: 0 0 64px;
+    margin: 0 0 72px;
 
     background: linear-gradient(270deg,
             #f5f5f8,
@@ -31,31 +31,181 @@
     color: #9d7cff;
 }
 
+/* =========================
+   TIMELINE HORIZONTAL
+========================= */
+
 .trajetoria__timeline {
+    /* largura calculada para caber 3 cards, com o atual centrado em 65vw */
+    --largura-card: clamp(360px, calc((65vw - 80px) / 2.5), 560px);
+    --gap-cards: 32px;
+    /* centro do último card = 50vw (meio da tela) + 15vw = 65vw */
+    --folga-direita: calc(35vw - var(--largura-card) / 2);
+
     position: relative;
-    margin-bottom: 56px;
+    /* sai do container e ocupa a tela inteira */
+    width: 100vw;
+    margin: 0 0 64px calc(50% - 50vw);
 }
 
-.trajetoria__linha {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 2px;
-    height: 100%;
-    background: linear-gradient(180deg, rgba(157, 124, 255, 0.5), rgba(157, 124, 255, 0.1));
+.trajetoria__carrossel {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gap-cards);
+    padding: 8px var(--folga-direita) 40px 24px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
 }
+
+.trajetoria__carrossel::-webkit-scrollbar {
+    display: none;
+}
+
+.trajetoria__item {
+    flex: 0 0 var(--largura-card);
+    scroll-snap-align: center;
+    outline: none;
+    cursor: pointer;
+}
+
+/* empurra o grupo para a direita quando sobra espaço */
+.trajetoria__item:first-child {
+    margin-left: auto;
+}
+
+.trajetoria__item-topo {
+    position: relative;
+    height: 24px;
+    margin-bottom: 20px;
+}
+
+/* a linha é feita em pedaços, um por item, cobrindo o gap entre eles */
+.trajetoria__item-topo::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: calc(var(--gap-cards) / -2);
+    right: calc(var(--gap-cards) / -2);
+    height: 2px;
+    transform: translateY(-50%);
+    background: rgba(157, 124, 255, 0.45);
+}
+
+/* o primeiro item estende a linha até o canto esquerdo da tela */
+.trajetoria__item:first-child .trajetoria__item-topo::before {
+    left: -100vw;
+}
+
+/* o último item (atual) termina a linha no centro da bolinha */
+.trajetoria__item:last-child .trajetoria__item-topo::before {
+    right: 50%;
+}
+
+.trajetoria__ponto {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    width: 14px;
+    height: 14px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #3a3150;
+    border: 2px solid #9d7cff;
+    transition: all 0.3s ease;
+}
+
+.trajetoria__item--ativo .trajetoria__ponto {
+    width: 22px;
+    height: 22px;
+    background: #7c5cff;
+    box-shadow: 0 0 0 6px rgba(124, 92, 255, 0.25);
+}
+
+/* card */
+.trajetoria__card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 28px;
+    border-radius: 18px;
+    background: #14121f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    opacity: 0.65;
+    transform-origin: top center;
+    transition: transform 0.3s ease, opacity 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.trajetoria__item:hover .trajetoria__card,
+.trajetoria__item:focus-visible .trajetoria__card {
+    opacity: 0.9;
+}
+
+.trajetoria__item--ativo .trajetoria__card {
+    transform: scale(1.06);
+    opacity: 1;
+    background: #1a1729;
+    border-color: rgba(157, 124, 255, 0.6);
+    box-shadow: 0 12px 32px rgba(96, 0, 250, 0.2);
+}
+
+.trajetoria__periodo {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #9d7cff;
+}
+
+.trajetoria__modalidade {
+    align-self: flex-start;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: #d8d4e6;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.trajetoria__cargo {
+    margin: 6px 0 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.trajetoria__empresa {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #8a84a0;
+}
+
+.trajetoria__bullets {
+    margin: 10px 0 0;
+    padding-left: 20px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #d8d4e6;
+}
+
+.trajetoria__bullets li + li {
+    margin-top: 8px;
+}
+
+/* =========================
+   FORMAÇÃO / CERTIFICAÇÕES
+========================= */
 
 .trajetoria__grid-info {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin-bottom: 20px;
+    gap: 24px;
+    margin-bottom: 24px;
 }
 
 .trajetoria__bloco {
-    padding: 24px;
-    border-radius: 16px;
+    padding: 28px;
+    border-radius: 18px;
     background: #14121f;
     border: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -63,17 +213,17 @@
 .trajetoria__bloco-titulo {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 15px;
+    gap: 10px;
+    font-size: 17px;
     font-weight: 600;
     color: #9d7cff;
-    margin: 0 0 18px;
+    margin: 0 0 20px;
 }
 
 .trajetoria__bloco-item {
-    margin-bottom: 14px;
+    margin-bottom: 16px;
     border-left: 3px solid var(--cor-destaque, #8a5cf670);
-    padding-left: 10px;
+    padding-left: 12px;
 }
 
 .trajetoria__bloco-item:last-child {
@@ -81,14 +231,14 @@
 }
 
 .trajetoria__bloco-item-titulo {
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 600;
     color: #ffffff;
-    margin: 0 0 3px;
+    margin: 0 0 4px;
 }
 
 .trajetoria__bloco-item-sub {
-    font-size: 12px;
+    font-size: 13px;
     color: #8a84a0;
     margin: 0;
 }
@@ -114,7 +264,7 @@
     border: 1px solid transparent;
     border-left: 3px solid var(--cor-destaque, #8a5cf670);
     border-radius: 0 10px 10px 0;
-    padding: 8px 12px 8px 10px;
+    padding: 10px 14px 10px 12px;
 
     transition:
         border-color 0.25s ease,
@@ -142,7 +292,7 @@
 
 .trajetoria__bloco-item-cta {
     margin-top: 8px;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 500;
     color: #ac79ff;
     opacity: 0;
@@ -166,23 +316,23 @@
 ========================= */
 
 .trajetoria__skills {
-    padding: 24px;
-    border-radius: 16px;
+    padding: 28px;
+    border-radius: 18px;
     background: #14121f;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    margin-bottom: 32px;
+    margin-bottom: 36px;
 }
 
 .trajetoria__skills-lista {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
 }
 
 .trajetoria__skill-pill {
-    padding: 6px 16px;
+    padding: 8px 18px;
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 14px;
     color: #d8d4e6;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -200,9 +350,9 @@
 .trajetoria__botao {
     flex: 1;
     text-align: center;
-    padding: 14px 24px;
+    padding: 16px 28px;
     border-radius: 12px;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
@@ -228,13 +378,19 @@
     background: rgba(255, 255, 255, 0.08);
 }
 
+button.trajetoria__botao {
+    font-family: inherit;
+    cursor: pointer;
+}
+
 /* =========================
    RESPONSIVO
 ========================= */
 
 @media (max-width: 768px) {
-    .trajetoria__linha {
-        left: 5px;
+    .trajetoria__timeline {
+        --largura-card: 85vw;
+        --folga-direita: 24px;
     }
 
     .trajetoria__grid-info {
@@ -244,9 +400,4 @@
     .trajetoria__acoes {
         flex-direction: column;
     }
-}
-
-button.trajetoria__botao {
-    font-family: inherit;
-    cursor: pointer;
 }
