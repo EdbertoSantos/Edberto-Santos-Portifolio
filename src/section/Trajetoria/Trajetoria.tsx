@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 import type { Experiencia } from '../../components/ExperienciaCard/ExperienciaCard'
 import CertificationModal from '../../components/DescripitionModal/DescripitionModal'
 import type { Certification } from '../../components/DescripitionModal/DescripitionModal'
@@ -128,6 +129,54 @@ const hardSkills = [
 // ordem da esquerda para a direita: mais antigo → mais novo
 const linhaDoTempo = [...experiencias].reverse()
 
+/* ---------- helpers dos cards de formação / certificação ---------- */
+
+// <img> não exibe PDF, então PDF cai no bloco colorido
+const ehImagem = (src?: string) => !!src && !/\.pdf($|\?)/i.test(src)
+
+const emAndamento = (item: Certification) => /em andamento/i.test(item.instituicao)
+
+// tira "· Em andamento" do subtítulo (o selo já mostra isso)
+const limparSub = (texto: string) => texto.replace(/\s*[·—]\s*em andamento/i, '')
+
+// "UFRPE — Recife · 2025" → "UFRPE"
+const rotulo = (item: Certification) => item.instituicao.split(/[—·]/)[0].trim()
+
+// cor do bloco de fallback, estável para cada curso
+const matiz = (texto: string) => {
+    let h = 0
+    for (const c of texto) h = (h * 31 + c.charCodeAt(0)) % 360
+    return h
+}
+
+function Miniatura({ item }: { item: Certification }) {
+    const [erro, setErro] = useState(false)
+    const mostrarImagem = ehImagem(item.imagem) && !erro
+
+    return (
+        <span
+            className="trajetoria__cert-thumb"
+            style={{ '--h': matiz(item.curso) } as CSSProperties}
+        >
+            {mostrarImagem ? (
+                <img
+                    className="trajetoria__cert-img"
+                    src={item.imagem}
+                    alt=""
+                    loading="lazy"
+                    onError={() => setErro(true)}
+                />
+            ) : (
+                <span className="trajetoria__cert-rotulo">{rotulo(item)}</span>
+            )}
+
+            {emAndamento(item) && (
+                <span className="trajetoria__cert-badge">Em andamento</span>
+            )}
+        </span>
+    )
+}
+
 function Trajetoria() {
     // um único estado atende formações e certificações (só um modal abre por vez)
     const [selectedItem, setSelectedItem] = useState<Certification | null>(null)
@@ -143,16 +192,23 @@ function Trajetoria() {
         if (el) el.scrollLeft = el.scrollWidth
     }, [])
 
-    const renderItem = (item: Certification) => (
+    const renderItem = (item: Certification, tipo: 'formacao' | 'certificacao') => (
         <button
             key={item.id}
             type="button"
-            className="trajetoria__bloco-item trajetoria__bloco-item--botao"
+            className="trajetoria__cert"
             onClick={() => setSelectedItem(item)}
             aria-haspopup="dialog"
         >
-            <span className="trajetoria__bloco-item-titulo">{item.curso}</span>
-            <span className="trajetoria__bloco-item-sub">{item.instituicao}</span>
+            <Miniatura item={item} />
+
+            <span className="trajetoria__cert-corpo">
+                <span className="trajetoria__cert-titulo">{item.curso}</span>
+                <span className="trajetoria__cert-sub">{limparSub(item.instituicao)}</span>
+                <span className="trajetoria__cert-cta">
+                    {tipo === 'certificacao' && item.imagem ? 'Ver certificado →' : 'Ver detalhes →'}
+                </span>
+            </span>
         </button>
     )
 
@@ -198,24 +254,30 @@ function Trajetoria() {
                 <div className="trajetoria__grid-info">
                     <div className="trajetoria__bloco">
                         <h4 className="trajetoria__bloco-titulo">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                 <path d="M22 10L12 5 2 10l10 5 10-5Z" strokeLinejoin="round" />
                                 <path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5" strokeLinecap="round" strokeLinejoin="round" />
                             </svg>
                             Formação
+                            <span className="trajetoria__contagem">{formacoes.length}</span>
                         </h4>
-                        {formacoes.map(renderItem)}
+                        <div className="trajetoria__lista trajetoria__lista--formacao">
+                            {formacoes.map((item) => renderItem(item, 'formacao'))}
+                        </div>
                     </div>
 
                     <div className="trajetoria__bloco">
                         <h4 className="trajetoria__bloco-titulo">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                                 <circle cx="12" cy="8" r="6" />
                                 <path d="M9 13.5 7 22l5-3 5 3-2-8.5" strokeLinecap="round" strokeLinejoin="round" />
                             </svg>
                             Certificações
+                            <span className="trajetoria__contagem">{certificacoes.length}</span>
                         </h4>
-                        {certificacoes.map(renderItem)}
+                        <div className="trajetoria__lista trajetoria__lista--cert">
+                            {certificacoes.map((item) => renderItem(item, 'certificacao'))}
+                        </div>
                     </div>
                 </div>
 
